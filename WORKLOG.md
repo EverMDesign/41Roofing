@@ -172,3 +172,11 @@ Removed GOOGLE_PLACES_API_KEY from this project's Vercel production settings (co
 **Next Steps:** Delete this site's Google Cloud project once confirmed no longer needed
 
 ---
+
+## 2026-12-03 — 07:59
+
+Shut down this site's old Google Cloud project (it only held the Places key, now unused). Google keeps it for 30 days and deletes it after Jan 2, 2027; it can be restored until then. Site checked afterward: loads and still shows the rating from WorkVo.
+
+**Status:** ✅ Complete
+
+---
