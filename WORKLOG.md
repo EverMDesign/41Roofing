@@ -180,3 +180,11 @@ Shut down this site's old Google Cloud project (it only held the Places key, now
 **Status:** ✅ Complete
 
 ---
+
+## 2026-12-03 — 08:29
+
+Stretched the WorkVo data refresh timers from 1 to 5 minutes (project pages 1 hour) to 5 hours (18,000 s). Why: WorkVo now pings this site the moment anything changes, so the timers only need to be a safety net, and every refresh costs server time on Vercel. Build passes; pages show a 5h revalidate. If a ping is ever missed, content can lag up to 5 hours.
+
+**Status:** ✅ Complete
+
+---

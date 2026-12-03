@@ -10,7 +10,7 @@ import ServiceAreaMap from "@/components/ServiceAreaMap";
 import { getProjects, getCompanySettings } from "@/lib/workpress-api";
 import { BUSINESS } from "@/lib/schema-business";
 
-export const revalidate = 300;
+export const revalidate = 18000; // 5h: WorkVo pings refresh sooner
 
 const PAGE_TITLE = "Our Projects | 41 Roofing & Restoration";
 const PAGE_DESC =

@@ -21,7 +21,7 @@ import { generateProjectSchema } from "@/lib/workpress-schema";
 import { getRelatedProjects } from "@/lib/related-projects";
 import { BUSINESS } from "@/lib/schema-business";
 
-export const revalidate = 3600;
+export const revalidate = 18000; // 5h: WorkVo pings refresh sooner
 
 export async function generateMetadata({
   params,

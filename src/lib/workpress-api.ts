@@ -25,7 +25,7 @@ export async function getCompanySettings(): Promise<CompanySettings | null> {
     return null;
   }
   try {
-    const res = await fetch(apiUrl('/settings'), { next: { revalidate: 300 } });
+    const res = await fetch(apiUrl('/settings'), { next: { revalidate: 18000 } });
     if (!res.ok) return null;
     return res.json();
   } catch (err) {
@@ -38,7 +38,7 @@ export async function getCompanySettings(): Promise<CompanySettings | null> {
 export async function getProjects(): Promise<Project[]> {
   if (!BASE || !ORG) return [];
   try {
-    const res = await fetch(apiUrl('/projects'), { next: { revalidate: 300 } });
+    const res = await fetch(apiUrl('/projects'), { next: { revalidate: 18000 } });
     if (!res.ok) return [];
     const projects: Project[] = await res.json();
     return projects.map(normalizeProject);
@@ -52,7 +52,7 @@ export async function getProjects(): Promise<Project[]> {
 export async function getProject(slug: string): Promise<Project | null> {
   if (!BASE || !ORG) return null;
   try {
-    const res = await fetch(apiUrl(`/projects/${slug}`), { next: { revalidate: 3600 } });
+    const res = await fetch(apiUrl(`/projects/${slug}`), { next: { revalidate: 18000 } });
     if (!res.ok) return null;
     const project: Project = await res.json();
     return normalizeProject(project);
@@ -66,7 +66,7 @@ export async function getProject(slug: string): Promise<Project | null> {
 export async function getProjectPhotos(slug: string): Promise<Photo[]> {
   if (!BASE || !ORG) return [];
   try {
-    const res = await fetch(apiUrl(`/projects/${slug}/photos`), { next: { revalidate: 3600 } });
+    const res = await fetch(apiUrl(`/projects/${slug}/photos`), { next: { revalidate: 18000 } });
     if (!res.ok) return [];
     return res.json();
   } catch (err) {

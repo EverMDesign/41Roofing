@@ -44,7 +44,7 @@ export async function fetchGoogleReviews(): Promise<ReviewsData | null> {
 
   try {
     const res = await fetch(`${BASE}/api/public/organizations/${ORG}/reviews`, {
-      next: { revalidate: 300 },
+      next: { revalidate: 18000 },
     });
     if (!res.ok) return null;
 
