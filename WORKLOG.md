@@ -163,3 +163,12 @@ Google rating and reviews now come from WorkVo (/api/public/organizations/{id}/r
 **Next Steps:** Remove GOOGLE_PLACES_API_KEY from Vercel, then delete the 41 Roofing Google Cloud project
 
 ---
+
+## 2026-12-03 — 07:56
+
+Removed GOOGLE_PLACES_API_KEY from this project's Vercel production settings (confirmed: only GOOGLE_PLACE_ID remains, unused). The live site shows the rating from WorkVo, so nothing here calls Google any more. The key was not revoked at Google; it goes away when the Google Cloud project is deleted.
+
+**Status:** ✅ Complete
+**Next Steps:** Delete this site's Google Cloud project once confirmed no longer needed
+
+---
