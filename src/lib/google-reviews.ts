@@ -14,12 +14,6 @@ export interface GoogleReview {
   publishTime: string;
 }
 
-interface PlacesResponse {
-  reviews?: GoogleReview[];
-  rating?: number;
-  userRatingCount?: number;
-}
-
 export interface ReviewsData {
   reviews: GoogleReview[];
   rating: number;
@@ -27,38 +21,41 @@ export interface ReviewsData {
   fetchedAt: string;
 }
 
-const PLACE_ID = process.env.GOOGLE_PLACE_ID;
-const API_KEY = process.env.GOOGLE_PLACES_API_KEY;
+/**
+ * Google rating and reviews for this site. The site never calls Google: WorkVo asks Google every
+ * couple of days, saves the answer, and serves it from its public API. Set the Google place ID and
+ * "include review text" on this client's page in the WorkVo admin.
+ */
+const BASE = process.env.NEXT_PUBLIC_DASHBOARD_URL;
+const ORG = process.env.NEXT_PUBLIC_CLIENT_ID;
+
+interface WorkVoReviews {
+  rating: number | null;
+  reviewCount: number | null;
+  reviews: GoogleReview[] | null;
+  updatedAt: string | null;
+}
 
 export async function fetchGoogleReviews(): Promise<ReviewsData | null> {
-  if (!PLACE_ID || !API_KEY) {
-    console.warn("Missing GOOGLE_PLACE_ID or GOOGLE_PLACES_API_KEY");
+  if (!BASE || !ORG) {
+    console.warn("Missing NEXT_PUBLIC_DASHBOARD_URL or NEXT_PUBLIC_CLIENT_ID");
     return null;
   }
 
   try {
-    const res = await fetch(
-      `https://places.googleapis.com/v1/places/${PLACE_ID}?fields=reviews,rating,userRatingCount`,
-      {
-        headers: {
-          "X-Goog-Api-Key": API_KEY,
-        },
-        next: { revalidate: 86400 }, // Cache for 24 hours
-      }
-    );
+    const res = await fetch(`${BASE}/api/public/organizations/${ORG}/reviews`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return null;
 
-    if (!res.ok) {
-      console.error("Google Places API error:", res.status, await res.text());
-      return null;
-    }
-
-    const data: PlacesResponse = await res.json();
+    const data: WorkVoReviews = await res.json();
+    if (!data.rating || !data.reviewCount) return null;
 
     return {
       reviews: data.reviews ?? [],
-      rating: data.rating ?? 0,
-      totalReviews: data.userRatingCount ?? 0,
-      fetchedAt: new Date().toISOString(),
+      rating: data.rating,
+      totalReviews: data.reviewCount,
+      fetchedAt: data.updatedAt ?? new Date().toISOString(),
     };
   } catch (error) {
     console.error("Failed to fetch Google reviews:", error);

@@ -152,3 +152,14 @@ Outage note: the site was down while the Vercel team was paused (from 2026-11-27
 **Next Steps:** Merge and deploy feature/workpress-ping after the WorkPress caching branch is live, then test a project edit and a settings change on the live site (confirms the webhook is registered and the secret matches)
 
 ---
+
+## 2026-12-03 — 07:54
+
+Google rating and reviews now come from WorkVo (/api/public/organizations/{id}/reviews) instead of calling Google directly. WorkVo asks Google every 2 days and serves the saved copy (place ID and include-review-text set on this client's page in the WorkVo admin). Same data shape, so no component changes. Verified: build passes; built homepage shows 4.9 stars / 76 reviews and the review cards. GOOGLE_PLACES_API_KEY is no longer used by this site.
+
+**Files:** src/lib/google-reviews.ts
+
+**Status:** ✅ Complete
+**Next Steps:** Remove GOOGLE_PLACES_API_KEY from Vercel, then delete the 41 Roofing Google Cloud project
+
+---
