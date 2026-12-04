@@ -71,7 +71,7 @@ const pageData: ServicePageData = {
   faqs: [
     {
       q: "How quickly can you respond to an emergency?",
-      a: "We prioritize emergency tarping requests and typically respond within hours. For active water intrusion, call us directly at 817-266-9433 for the fastest response.",
+      a: "We prioritize emergency tarping requests and typically respond within hours. For active water intrusion, call us directly at 817-887-9200 for the fastest response.",
     },
     {
       q: "How long does a tarp last?",
@@ -120,10 +120,10 @@ export default function EmergencyTarpingPage() {
           Active water intrusion? Call us now.
         </p>
         <a
-          href="tel:817-266-9433"
+          href="tel:817-887-9200"
           className="inline-flex items-center gap-3 text-md font-heading font-black text-brand-white hover:text-brand-aqua transition-colors uppercase"
         >
-          817-266-9433
+          817-887-9200
         </a>
       </div>
 

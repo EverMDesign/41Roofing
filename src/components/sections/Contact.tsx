@@ -121,10 +121,10 @@ export default function Contact() {
           </h3>
           <div className="flex flex-col sm:flex-row gap-6 mt-auto pt-12">
             <a
-              href="tel:817-266-9433"
+              href="tel:817-887-9200"
               className="inline-flex justify-center items-center bg-brand-aqua text-brand-black px-10 py-5 rounded-[10px] font-heading font-bold text-sm tracking-widest uppercase hover:bg-white transition-colors duration-300"
             >
-              Call / Text 817-266-9433
+              Call / Text 817-887-9200
             </a>
           </div>
         </div>

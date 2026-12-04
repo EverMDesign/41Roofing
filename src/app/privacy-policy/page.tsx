@@ -40,8 +40,8 @@ export default function PrivacyPage() {
                   <p>41 Roofing and Restoration LLC</p>
                   <p>208 E Main St Suite D</p>
                   <p>Crowley, TX 76036</p>
-                  <p>Call/Text: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
-                  <p>Office: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Call/Text: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Alternate: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
                   <p>Email: <a href="mailto:info@41roofing.com" className="text-brand-aqua hover:underline">info@41roofing.com</a></p>
                 </div>
               </section>
@@ -178,8 +178,8 @@ export default function PrivacyPage() {
                 <p className="mt-3">To submit a privacy request, contact us using the information below:</p>
                 <div className="mt-3 space-y-1">
                   <p>Email: <a href="mailto:info@41roofing.com" className="text-brand-aqua hover:underline">info@41roofing.com</a></p>
-                  <p>Call/Text: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
-                  <p>Office: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Call/Text: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Alternate: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
                 </div>
                 <p className="mt-3">We may need to verify your identity before processing your request. If we deny your request, you may appeal by contacting us again and stating that you are submitting a Privacy Appeal.</p>
                 <p className="mt-3">We will not discriminate against you for exercising privacy rights available under applicable law.</p>
@@ -188,7 +188,7 @@ export default function PrivacyPage() {
               <section>
                 <h2 className="font-heading font-bold text-base text-brand-black mb-3">13. TEXAS PRIVACY NOTICE</h2>
                 <p>Texas residents may have privacy rights under the Texas Data Privacy and Security Act and other applicable laws. These rights may include the ability to access, correct, delete, obtain, and opt out of certain uses of personal data, subject to legal limitations and business exemptions.</p>
-                <p className="mt-3">If you are a Texas resident and would like to exercise privacy rights that may apply to your information, contact us at <a href="mailto:info@41roofing.com" className="text-brand-aqua hover:underline">info@41roofing.com</a> or call/text <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a>.</p>
+                <p className="mt-3">If you are a Texas resident and would like to exercise privacy rights that may apply to your information, contact us at <a href="mailto:info@41roofing.com" className="text-brand-aqua hover:underline">info@41roofing.com</a> or call/text <a href="tel:817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a>.</p>
               </section>
 
               <section>
@@ -216,8 +216,8 @@ export default function PrivacyPage() {
                   <p><strong className="text-brand-black">41 Roofing and Restoration LLC</strong></p>
                   <p>208 E Main St Suite D</p>
                   <p>Crowley, TX 76036</p>
-                  <p>Call/Text: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
-                  <p>Office: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Call/Text: <a href="tel:+1-817-887-9200" className="text-brand-aqua hover:underline">(817) 887-9200</a></p>
+                  <p>Alternate: <a href="tel:817-266-9433" className="text-brand-aqua hover:underline">(817) 266-9433</a></p>
                   <p>Email: <a href="mailto:info@41roofing.com" className="text-brand-aqua hover:underline">info@41roofing.com</a></p>
                 </div>
               </section>

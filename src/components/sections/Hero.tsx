@@ -60,10 +60,10 @@ export default async function Hero() {
                 Get A Free Roof Inspection
               </ModalCTA>
               <a
-                href="tel:817-266-9433"
+                href="tel:817-887-9200"
                 className="inline-flex justify-center items-center border border-brand-border text-brand-white px-10 py-5 rounded-[10px] font-heading font-bold text-sm tracking-widest uppercase hover:bg-brand-white hover:text-brand-black transition-colors duration-300"
               >
-                Call / Text 817-266-9433
+                Call / Text 817-887-9200
               </a>
             </div>
           </div>

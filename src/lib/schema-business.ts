@@ -18,7 +18,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
   name: "41 Roofing & Restoration",
   url: "https://www.41roofing.com",
   type: "RoofingContractor",
-  telephone: "+1-817-266-9433",
+  telephone: "+1-817-887-9200",
   email: "info@41roofing.com",
   logo: "https://41media.evermdesign.com/images/41-roofing-logo.webp",
   image: "https://41media.evermdesign.com/images/41-roofing-and-restoration-roof-replacement.webp",

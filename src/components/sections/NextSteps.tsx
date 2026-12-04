@@ -121,10 +121,10 @@ export default function NextSteps() {
                   Need emergency tarping right now?
                 </p>
                 <a
-                  href="tel:817-266-9433"
+                  href="tel:817-887-9200"
                   className="text-md font-heading font-black text-brand-charcoal hover:text-brand-aqua transition-colors uppercase"
                 >
-                  817-266-9433
+                  817-887-9200
                 </a>
               </div>
             </div>

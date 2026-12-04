@@ -162,10 +162,10 @@ export default function Header() {
 
           <div className="flex items-center gap-6">
             <a
-              href="tel:817-266-9433"
+              href="tel:817-887-9200"
               className="hidden xl:block text-brand-white font-medium text-sm tracking-wide uppercase"
             >
-              Call / Text 817-266-9433
+              Call / Text 817-887-9200
             </a>
             <button
               onClick={openModal}

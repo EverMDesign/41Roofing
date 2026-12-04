@@ -30,14 +30,14 @@ export default function Footer() {
           <ul className="space-y-4 font-sans text-brand-white/70 text-sm">
             <li>
               <span className="text-brand-white font-semibold">Call/Text:</span>{" "}
-              <a href="tel:817-266-9433" className="hover:text-brand-aqua transition-colors">
-                817-266-9433
+              <a href="tel:817-887-9200" className="hover:text-brand-aqua transition-colors">
+                817-887-9200
               </a>
             </li>
             <li>
-              <span className="text-brand-white font-semibold">Office:</span>{" "}
-              <a href="tel:817-887-9200" className="hover:text-brand-aqua transition-colors">
-                817-887-9200
+              <span className="text-brand-white font-semibold">Alternate:</span>{" "}
+              <a href="tel:817-266-9433" className="hover:text-brand-aqua transition-colors">
+                817-266-9433
               </a>
             </li>
             <li>
