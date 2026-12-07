@@ -79,6 +79,8 @@ export async function getProjectPhotos(slug: string): Promise<Photo[]> {
  * Splits a project's photos into the top-of-page hero and the gallery.
  *
  * Tag rules (41 Roofing):
+ * - any "gallery"   -> Gallery = those photos only, whatever else is tagged.
+ * Without a "gallery" tag:
  * - before + after  -> slider (hasBeforeAfter). Gallery = untagged photos only.
  * - after only      -> the first after photo shown by itself (afterOnly).
  *                      Gallery = untagged photos only (after is not repeated).
@@ -95,7 +97,9 @@ export function getBeforeAfterPhotos(photos: Photo[]) {
 
   const hasBeforeAfter = beforePhotos.length > 0 && afterPhotos.length > 0;
   const afterOnly = afterPhotos.length > 0 && beforePhotos.length === 0;
-  const galleryPhotos = hasBeforeAfter || afterOnly ? untaggedPhotos : photos;
+  const taggedGallery = photos.filter(p => p.type === 'gallery');
+  const fallback = hasBeforeAfter || afterOnly ? untaggedPhotos : photos;
+  const galleryPhotos = taggedGallery.length > 0 ? taggedGallery : fallback;
 
   return {
     hasBeforeAfter,
