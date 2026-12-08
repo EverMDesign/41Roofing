@@ -188,3 +188,14 @@ Stretched the WorkVo data refresh timers from 1 to 5 minutes (project pages 1 ho
 **Status:** ✅ Complete
 
 ---
+
+## 2026-12-08 — 20:52
+
+GBP optimization from docs/gbp-optimization-checklist.md (work done 2026-12-03, Google edits verified published 2026-12-07). Website: footer 'Visit Us on Google' now uses the permanent Maps CID link instead of the share.google short link, added a 'Write a Google Review' link, new src/lib/gbp.ts holds both (commit 00238dc; first build failed fetching the Montserrat Google font, rebuilt with e3c9a75). Made (817) 887-9200 the main phone sitewide (header, hero, contact, next steps, mobile bar, emergency tarping, footer, privacy, terms, schema, llms.txt); 266-9433 kept as 'Alternate' in footer and legal pages (commit 2eb6749, confirmed live). Google Business Profile (edited in Chrome): replaced the business description; removed HVAC contractor and Asphalt contractor categories; service area now 20 cities (removed Anna, Valley View, Sanger and 8 counties; added Crowley, Keller, Alvarado, Godley, Kennedale, Everman, Forest Hill, Grand Prairie, Midlothian, Venus, Edgecliff Village); added services Roof installation, Roof repair, Gutter cleaning, Roof repair for storm & wind damage, Roof replacement, Emergency tarping, Commercial roofing; wrote descriptions for every Roofing contractor service except 24/7 Emergency Service. NEEDS ATTENTION: on 2026-12-07 the profile's website field is 'Not set' with the notice 'Your website was updated by Google' (previous value https://www.41roofing.com/). We did not edit that field; cause unknown.
+
+**Files:** src/lib/gbp.ts, src/components/Footer.tsx, src/components/Header.tsx, src/components/MobileBottomBar.tsx, src/components/sections/Hero.tsx, src/components/sections/Contact.tsx, src/components/sections/NextSteps.tsx, src/app/services/emergency-tarping/page.tsx, src/app/privacy-policy/page.tsx, src/app/terms-and-conditions/page.tsx, src/lib/schema-business.ts, public/llms.txt
+
+**Status:** ✅ Complete (website link on Google needs restoring)
+**Next Steps:** Restore the website URL on the Google profile. Ask Brandi: Saturday hours, 24/7 vs same-day emergency, holiday hours, keep flooring/remodeling/fence work, whether WhatsApp stays on 266-9433. Then add Facebook to schema sameAs and align areaServed with the Google list.
+
+---
