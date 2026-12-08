@@ -199,3 +199,18 @@ GBP optimization from docs/gbp-optimization-checklist.md (work done 2026-12-03, 
 **Next Steps:** Restore the website URL on the Google profile. Ask Brandi: Saturday hours, 24/7 vs same-day emergency, holiday hours, keep flooring/remodeling/fence work, whether WhatsApp stays on 266-9433. Then add Facebook to schema sameAs and align areaServed with the Google list.
 
 ---
+
+## 2026-12-07 — Project page photo rules
+
+Driven by CompanyCam tags. Full reference: `WorkVo/docs/PHOTO_TAGS.md`.
+
+- Gallery shows only `gallery`-tagged CompanyCam photos (none = no gallery). Manual uploads always show (c1cde85, 10d6858).
+- New `before_after` type ("Before and After" combined image) takes the top spot over the slider or after photo; extras go in the gallery (2e5d2e4).
+- Top photos keep their own shape instead of 16:9, capped at 80vh; in the slider the after photo sets the shape (2e5d2e4).
+- Checked on the live site: gallery counts on five projects, and the Grandview kitchen page shows the combined image with two more in its gallery.
+
+**Files:** src/lib/workpress-api.ts, src/lib/workpress-types.ts, src/app/[city]/[slug]/page.tsx, src/components/projects/AfterPhoto.tsx, src/components/projects/BeforeAfterSlider.tsx, CLAUDE.md
+
+**Status:** ✅ Live
+
+---
