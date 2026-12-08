@@ -78,7 +78,9 @@ export async function getProjectPhotos(slug: string): Promise<Photo[]> {
 /**
  * Splits a project's photos into the top-of-page hero and the gallery.
  *
- * Tag rules (41 Roofing):
+ * Tag rules (41 Roofing), top of page, first match wins:
+ * - "Before and After" (one combined image) -> the first one by itself
+ *                      (combinedPhoto). Any others go in the gallery.
  * - before + after  -> slider (hasBeforeAfter).
  * - after only      -> the first after photo shown by itself (afterOnly).
  *
@@ -93,18 +95,21 @@ export async function getProjectPhotos(slug: string): Promise<Photo[]> {
 export function getBeforeAfterPhotos(photos: Photo[]) {
   const beforePhotos = photos.filter(p => p.type === 'before');
   const afterPhotos = photos.filter(p => p.type === 'after');
-  const hasBeforeAfter = beforePhotos.length > 0 && afterPhotos.length > 0;
-  const afterOnly = afterPhotos.length > 0 && beforePhotos.length === 0;
+  const combinedPhoto = photos.find(p => p.type === 'before_after');
+  const hasBeforeAfter = !combinedPhoto && beforePhotos.length > 0 && afterPhotos.length > 0;
+  const afterOnly = !combinedPhoto && afterPhotos.length > 0 && beforePhotos.length === 0;
 
   // WorkVo stores manual uploads on ImageKit; CompanyCam photos keep their own URLs.
   const isUpload = (p: Photo) => p.url.includes('ik.imagekit.io');
   const galleryPhotos = photos.filter(p => {
     if (p.type === 'gallery') return true;
+    if (p.type === 'before_after') return p !== combinedPhoto;
     if (!isUpload(p) || p.type === 'after') return false;
     return p.type !== 'before' || afterPhotos.length === 0;
   });
 
   return {
+    combinedPhoto,
     hasBeforeAfter,
     afterOnly,
     beforePhotos,

@@ -31,14 +31,15 @@ export default function BeforeAfterSlider({
 
   return (
     <div
-      className="relative w-full aspect-[16/9] select-none overflow-hidden rounded-[10px]"
+      className="relative mx-auto w-fit min-w-[280px] max-w-full select-none overflow-hidden rounded-[10px]"
       role="group"
       aria-label="Before and after photo comparison"
     >
       <img
         src={after.url}
         alt={after.caption ?? 'After'}
-        className="absolute inset-0 h-full w-full object-cover"
+        // The after photo sets the frame's shape; the before photo fills it
+        className="block h-auto max-h-[80vh] w-auto max-w-full"
         draggable={false}
       />
 

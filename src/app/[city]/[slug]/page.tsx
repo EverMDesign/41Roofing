@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({
   if (!project || !project.is_published) notFound();
 
   const [photos, allProjects] = await Promise.all([getProjectPhotos(slug), getProjects()]);
-  const { hasBeforeAfter, afterOnly, beforePhotos, afterPhotos, galleryPhotos } = getBeforeAfterPhotos(photos);
+  const { combinedPhoto, hasBeforeAfter, afterOnly, beforePhotos, afterPhotos, galleryPhotos } = getBeforeAfterPhotos(photos);
   const related = getRelatedProjects(allProjects, project);
   const schemas = await generateProjectSchema(project, city);
 
@@ -132,6 +132,7 @@ export default async function ProjectDetailPage({
               <div className="flex flex-col lg:flex-row gap-16 items-start">
                 {/* Main content */}
                 <div className="w-full lg:w-2/3 space-y-16">
+                  {combinedPhoto && <AfterPhoto after={combinedPhoto} />}
                   {hasBeforeAfter && (
                     <BeforeAfterSlider before={beforePhotos[0]} after={afterPhotos[0]} />
                   )}

@@ -29,7 +29,7 @@ export interface Photo {
   thumbnail_url?: string;
   caption?: string;
   order: number;
-  /** 'before' | 'after' | 'gallery' | null */
+  /** 'before_after' | 'before' | 'after' | 'gallery' | null */
   type?: string;
 }
 
