@@ -214,3 +214,12 @@ Driven by CompanyCam tags. Full reference: `WorkVo/docs/PHOTO_TAGS.md`.
 **Status:** ✅ Live
 
 ---
+
+## 2026-12-08 — 21:54
+
+Restored https://www.41roofing.com/ on the Google Business Profile; Google published it (checked 2026-12-07). Vercel firewall check: 1.3k requests from Google's own network in the past 30 days were all allowed, none challenged or denied, so the security checkpoint is not why Google removed the link. Likely cause (not confirmed by Google): the site was down while the Vercel team was paused from 2026-11-27. ACR's profile lost its website link too; acrrepairair.com is currently not resolving (Vercel DNS zone off, no records, domain pendingTransfer), so its link was not restored.
+
+**Status:** ✅ Complete
+**Next Steps:** Fix ACR DNS before restoring its Google website link; confirm who started the ACR domain transfer.
+
+---
