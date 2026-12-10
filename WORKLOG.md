@@ -223,3 +223,55 @@ Restored https://www.41roofing.com/ on the Google Business Profile; Google publi
 **Next Steps:** Fix ACR DNS before restoring its Google website link; confirm who started the ACR domain transfer.
 
 ---
+
+---
+
+## 2026-12-10
+
+Service pages: added "In Crowley, Burleson, Cleburne & Surrounding Areas" as a smaller span inside the hero H1 (ServicePageTemplate, /services/roofing, /services/restoration). Added "Crowley, TX" about four times per page to the body copy of all 8 service detail pages and "Burleson and surrounding areas" once per page. Added a note about the placement to each docs/service-research/*.md.
+
+**Files:** src/components/ServicePageTemplate.tsx, src/app/services/*/page.tsx, docs/service-research/*.md
+
+**Status:** ✅ Complete (not committed or deployed)
+
+---
+
+## 2026-12-10 — Note: Crowley, TX on service pages (requirements)
+
+What every service page needs, so new or rewritten service pages keep it:
+
+- **Hero H1:** the main title stays as is, followed by a smaller `<span>` inside the same `<h1>` reading "In Crowley, Burleson, Cleburne & Surrounding Areas". It is set in `ServicePageTemplate.tsx` for the 8 detail pages and by hand in `/services/roofing` and `/services/restoration`. Using "In" (not "Serving") makes the H1 read as one phrase, e.g. "Roof Replacement In Crowley, Burleson, Cleburne & Surrounding Areas".
+- **Body copy:** "Crowley, TX" should appear naturally about 3–4 times in the body (intro, a "where we work" sentence, the regional-conditions section). "Burleson and surrounding areas" should appear once.
+- **Wording:** reword it for each page. Do not paste the same sentences across services (duplicate service-area copy risk).
+- **New pages:** any new service page needs both of the above before it ships.
+- **Not done yet:** `/services/roofing` and `/services/restoration` have no body copy beyond the hero paragraph, so they only carry the H1 span and the "Crowley and North Texas" hero line. Cleburne is in the H1 span only, not in the body copy.
+
+**Files:** src/components/ServicePageTemplate.tsx, src/app/services/*/page.tsx, docs/service-research/*.md
+
+**Status:** 📝 Note only
+
+---
+
+## 2026-12-10 — Recent project on service pages
+
+Each service detail page shows the newest published WorkVo project whose `services` tags match the service, directly after the intro paragraphs and before the rest of the content. Nothing renders when no project matches. New `src/components/projects/ServiceProject.tsx`; `ServicePageTemplate.tsx` inserts it after the first child; each page sets `projectMatch` (lowercase fragments matched against project service tags) and `projectLabel`. Today only Roof Replacement has matching projects (newest: synthetic-underlayment-roof-replacement-in-crowley-tx). Tags are free text from WorkVo, so check the fragments if a service page should show a project and doesn't.
+
+**Files:** src/components/projects/ServiceProject.tsx, src/components/ServicePageTemplate.tsx, src/app/services/*/page.tsx
+
+**Status:** ✅ Complete (not committed or deployed)
+
+---
+
+## 2026-12-10 — Related projects on service area pages
+
+`/areas/{city}` pages show up to 3 of the newest published WorkVo projects in that city under the main content and above "Our Services in {city}", as horizontal `ProjectListCard`s under a "Related Projects in {city}" heading. Nothing renders when the city has no projects. Today: Crowley 3, Burleson 2, others none. New `src/components/projects/AreaProjects.tsx`, wired in `ServiceAreaTemplate.tsx`.
+
+**Status:** ✅ Complete (not committed or deployed)
+
+---
+
+## 2026-12-10 — Service page cleanup
+
+Switched the service-page recent project to the horizontal `ProjectListCard`. Removed the inline crew photo (`41-roofing-quad-finished.webp`) from `/services/roof-replacement`, the only inline image on the service pages. Flagged, not fixed: a literal `—` in the JSX text of `interior-exterior-restoration/page.tsx`.
+
+**Status:** ✅ Complete

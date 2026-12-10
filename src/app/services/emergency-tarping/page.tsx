@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Emergency Reviews",
   reviewsHeading: "FAST RESPONSE WHEN IT MATTERS MOST.",
   reviews,
+  projectMatch: ["tarp"],
+  projectLabel: "Recent Emergency Tarping Project",
   faqEyebrow: "Emergency FAQs",
   faqHeading: "EMERGENCY TARPING QUESTIONS.",
   faqs: [
@@ -100,13 +102,12 @@ export default function EmergencyTarpingPage() {
             Severe storms, fallen trees, and sudden roof failures can expose
             your home or business to immediate water damage. Every hour without
             protection increases the risk of structural deterioration, mold
-            growth, and interior damage.
+            growth, and interior damage. If your roof is open in Crowley, TX, every hour counts.
           </p>
           <p>
-            41 Roofing &amp; Restoration provides rapid emergency tarping
-            throughout North Texas. Our crew arrives with commercial-grade
+            41 Roofing &amp; Restoration provides rapid emergency tarping in Crowley, TX and throughout North Texas. Our crew arrives with commercial-grade
             materials and secures your roof quickly, buying you the time needed
-            to plan a proper repair or replacement.
+            to plan a proper repair or replacement. Our Crowley, TX crew also responds in Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -171,7 +172,7 @@ export default function EmergencyTarpingPage() {
           The DFW Metroplex doesn&rsquo;t give you time to wait. Between Texas
           humidity, a storm season that runs March through June, and a second
           active window in the fall, a roof breach left unprotected can turn
-          into a mold and insurance problem faster than most homeowners expect.
+          into a mold and insurance problem faster than most homeowners expect. That is especially true for Crowley, TX homes.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[

@@ -245,3 +245,16 @@ Less frequent than other types in DFW but relevant during hard freeze events. Wh
 - Crowley is within Tarrant County jurisdiction for building permits; permits may be required for repairs exceeding certain scopes (verify with Crowley Building Inspection)
 - Ice and Water Shield underlayment is particularly relevant in DFW for valley areas and around penetrations given the combination of freeze events and heavy rain
 - Most residential roofs in DFW are asphalt shingles; metal roofing (standing seam, metal shingles) is a growing segment with different repair considerations
+
+
+---
+
+## Local keyword placement in page body copy (added 2026-12-10)
+
+Body copy on `/services/{slug}` now names the home base and nearby market naturally:
+
+- **"Crowley, TX"** appears about four times in the body (intro, "where we work" sentence, and the regional-conditions section). Each page words it differently so the copy is not repeated across service pages.
+- **"Burleson and surrounding areas"** appears once per page, in a sentence saying the Crowley, TX crew also serves them.
+- The hero H1 span reads "In Crowley, Burleson, Cleburne & Surrounding Areas".
+- When rewriting this page's copy, keep both mentions and keep the wording unique to this page. Do not copy the same sentences to other services.
+- Source: `src/app/services/roof-repair/page.tsx`

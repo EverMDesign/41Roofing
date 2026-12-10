@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Exterior Reviews",
   reviewsHeading: "RESTORING CURB APPEAL AND PROTECTION.",
   reviews,
+  projectMatch: ["siding", "fascia", "soffit", "exterior repair"],
+  projectLabel: "Recent Exterior Repair Project",
   faqEyebrow: "Exterior FAQs",
   faqHeading: "EXTERIOR REPAIR QUESTIONS.",
   faqs: [
@@ -100,13 +102,12 @@ export default function ExteriorRepairsPage() {
             Siding, fascia, soffit, and trim aren&rsquo;t just cosmetic. They
             form your home&rsquo;s protective envelope, keeping moisture, pests,
             and weather out. When these components are damaged by storms, age,
-            or neglect, the underlying structure is at risk.
+            or neglect, the underlying structure is at risk. That is true for homes across Crowley, TX.
           </p>
           <p>
-            41 Roofing &amp; Restoration restores damaged exterior components
+            41 Roofing &amp; Restoration restores damaged exterior components for Crowley, TX homeowners
             using quality materials that match your existing home. We handle
-            everything from isolated repairs to full exterior restoration
-            projects.
+            everything from isolated repairs to full exterior restoration projects. Our Crowley, TX crew also serves Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -152,7 +153,7 @@ export default function ExteriorRepairsPage() {
           HOW TEXAS WEATHER IMPACTS YOUR HOME&rsquo;S EXTERIOR
         </h3>
         <p className="text-brand-charcoal/80 text-base leading-relaxed mb-6">
-          DFW homeowners face a combination of weather stresses that accelerates
+          DFW and Crowley, TX homeowners face a combination of weather stresses that accelerates
           exterior wear faster than most parts of the country. Knowing what to
           look for helps you catch damage early&mdash;before it becomes a bigger
           problem.

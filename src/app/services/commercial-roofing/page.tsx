@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Commercial Reviews",
   reviewsHeading: "TRUSTED BY NORTH TEXAS BUSINESSES.",
   reviews,
+  projectMatch: ["commercial roof"],
+  projectLabel: "Recent Commercial Roofing Project",
   faqEyebrow: "Commercial FAQs",
   faqHeading: "COMMERCIAL ROOFING QUESTIONS.",
   faqs: [
@@ -101,13 +103,13 @@ export default function CommercialRoofingPage() {
             roofs do not. From flat and low-slope configurations to the demands
             of HVAC penetrations, drainage systems, and heavy foot traffic, your
             commercial property requires a team that understands these
-            complexities.
+            complexities. We bring that expertise to commercial properties in Crowley, TX.
           </p>
           <p>
             At 41 Roofing &amp; Restoration, we provide dependable commercial
-            roofing services throughout North Texas. Whether you need a routine
+            roofing services in Crowley, TX and throughout North Texas. Whether you need a routine
             inspection, emergency repair, or a complete system replacement, we
-            deliver honest assessments and quality workmanship.
+            deliver honest assessments and quality workmanship. Based in Crowley, TX, we also serve Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -179,7 +181,7 @@ export default function CommercialRoofingPage() {
           North Texas puts commercial roofs through conditions that accelerate
           wear faster than almost anywhere else in the country. Understanding
           these regional stressors is the difference between a roof that lasts
-          and one that requires constant repairs.
+          and one that requires constant repairs. Commercial owners in Crowley, TX deal with every one of these factors.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[

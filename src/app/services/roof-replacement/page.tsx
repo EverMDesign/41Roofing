@@ -131,6 +131,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Replacement Reviews",
   reviewsHeading: "PROVEN BY THE PEOPLE WE SERVE.",
   reviews,
+  projectMatch: ["roof replacement"],
+  projectLabel: "Recent Roof Replacement Project",
   faqEyebrow: "Replacement FAQs",
   faqHeading: "WHAT TO KNOW BEFORE YOU BUILD.",
   faqs: [
@@ -185,25 +187,16 @@ export default function RoofReplacementPage() {
             Replacing your roof isn&rsquo;t just about nailing down new
             shingles. It&rsquo;s about protecting everything underneath it. At
             41 Roofing &amp; Restoration, we understand the stress that comes
-            with a failing roof or severe storm damage.
+            with a failing roof or severe storm damage. Our Crowley, TX crew walks you through every step.
           </p>
           <p>
             We don&rsquo;t push replacements unless they are truly necessary. If
             your roof is nearing the end of its lifespan, has sustained
             significant weather damage, or is failing across multiple areas, a
             full replacement is often the most cost-effective and secure solution
-            long-term.
+            long-term. From our home base in Crowley, TX, we also replace roofs in Burleson and surrounding areas.
           </p>
         </div>
-      </div>
-
-      {/* Image */}
-      <div>
-        <img
-          src="https://41media.evermdesign.com/images/41-roofing-quad-finished.webp"
-          alt="41 Roofing crew completing a roof replacement"
-          className="w-full aspect-video object-cover border border-brand-border"
-        />
       </div>
 
       {/* Signs */}
@@ -257,7 +250,7 @@ export default function RoofReplacementPage() {
           A roof built to national averages isn&rsquo;t built for North Texas.
           DFW&rsquo;s heat, hail, and high winds demand specific materials,
           fastening methods, and ventilation systems. Here&rsquo;s what that
-          means for your replacement.
+          means for your replacement in Crowley, TX. Roofs across Crowley, TX take the same hail and heat as the rest of Tarrant County.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {climatePoints.map((item) => (

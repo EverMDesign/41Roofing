@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,6 +6,7 @@ import MobileBottomBar from "@/components/MobileBottomBar";
 import ModalProvider from "@/components/ModalProvider";
 import InspectionModal from "@/components/InspectionModal";
 import QuoteForm from "@/components/QuoteForm";
+import ServiceProject from "@/components/projects/ServiceProject";
 import ReviewCard, { type Review } from "@/components/ReviewCard";
 import ChevronIcon from "@/components/icons/ChevronIcon";
 import { fetchGoogleReviews } from "@/lib/google-reviews";
@@ -39,6 +40,9 @@ export interface ServicePageData {
   faqEyebrow: string;
   faqHeading: string;
   faqs: FAQ[];
+  /** Lowercase fragments matched against WorkVo project service tags; shows the newest match after the intro. */
+  projectMatch?: string[];
+  projectLabel?: string;
 }
 
 interface ServicePageTemplateProps {
@@ -131,6 +135,9 @@ export default async function ServicePageTemplate({
                       {line}
                     </span>
                   ))}
+                  <span className="block mt-4 font-bold text-brand-aqua text-md md:text-lg leading-snug tracking-wide normal-case">
+                    In Crowley, Burleson, Cleburne &amp; Surrounding Areas
+                  </span>
                 </h1>
                 <p className="text-brand-white/80 text-base max-w-2xl font-light leading-relaxed">
                   {data.subtitle}
@@ -143,7 +150,23 @@ export default async function ServicePageTemplate({
           <section className="py-24 md:py-32 bg-brand-white">
             <div className="max-w-[1440px] mx-auto px-6 md:px-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
-                <div className="lg:col-span-7 space-y-16">{children}</div>
+                <div className="lg:col-span-7 space-y-16">
+                  {(() => {
+                    const [intro, ...rest] = Children.toArray(children);
+                    return (
+                      <>
+                        {intro}
+                        {data.projectMatch && (
+                          <ServiceProject
+                            match={data.projectMatch}
+                            label={data.projectLabel ?? "Recent Project"}
+                          />
+                        )}
+                        {rest}
+                      </>
+                    );
+                  })()}
+                </div>
                 <div className="lg:col-span-5 lg:self-stretch">
                   <QuoteForm variant="sidebar" formType="sidebar-quote" defaultTab={data.defaultTab} defaultService={data.defaultService} />
                 </div>

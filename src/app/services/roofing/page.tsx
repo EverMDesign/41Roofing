@@ -79,6 +79,9 @@ export default function RoofingCategoryPage() {
                 </div>
                 <h1 className="font-heading font-black text-2xl md:text-3xl lg:text-6xl leading-[0.95] text-brand-white uppercase mb-6">
                   Roofing Services
+                  <span className="block mt-4 font-bold text-brand-aqua text-md md:text-lg leading-snug tracking-wide normal-case">
+                    In Crowley, Burleson, Cleburne &amp; Surrounding Areas
+                  </span>
                 </h1>
                 <p className="text-brand-white/60 font-heading font-bold text-sm uppercase tracking-widest mb-8">
                   Residential and Commercial

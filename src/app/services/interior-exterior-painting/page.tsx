@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Painting Reviews",
   reviewsHeading: "THE FINISH THAT MAKES THE DIFFERENCE.",
   reviews,
+  projectMatch: ["interior painting", "exterior painting", "house painting"],
+  projectLabel: "Recent Painting Project",
   faqEyebrow: "Painting FAQs",
   faqHeading: "PAINTING PROJECT QUESTIONS.",
   faqs: [
@@ -100,13 +102,12 @@ export default function PaintingPage() {
             Whether you&rsquo;re refreshing your home&rsquo;s appearance or
             completing a restoration project, professional painting makes all
             the difference. At 41 Roofing &amp; Restoration, we invest the time
-            in proper surface preparation that most painters skip.
+            in proper surface preparation that most painters skip. In Crowley, TX, that preparation is what helps paint hold up under the Texas sun.
           </p>
           <p>
-            Our painting services cover both interior and exterior surfaces.
+            Our Crowley, TX painting services cover both interior and exterior surfaces.
             From full exterior repaints to targeted interior rooms affected by
-            water damage, we deliver clean lines, consistent coverage, and a
-            durable finish.
+            water damage, we deliver clean lines, consistent coverage, and a durable finish. Based in Crowley, TX, we also paint homes in Burleson and surrounding areas.
           </p>
         </div>
       </div>

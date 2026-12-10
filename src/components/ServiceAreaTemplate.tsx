@@ -8,6 +8,7 @@ import InspectionModal from "@/components/InspectionModal";
 import QuoteForm from "@/components/QuoteForm";
 import ReviewCard, { type Review } from "@/components/ReviewCard";
 import ProjectCard, { type Project } from "@/components/ProjectCard";
+import AreaProjects from "@/components/projects/AreaProjects";
 import ChevronIcon from "@/components/icons/ChevronIcon";
 import { fetchGoogleReviews } from "@/lib/google-reviews";
 import { buildServiceAreaSchema } from "@/lib/schema";
@@ -208,6 +209,9 @@ export default async function ServiceAreaTemplate({
               </div>
             </div>
           </section>
+
+          {/* Related projects in this city (renders nothing if none) */}
+          <AreaProjects city={data.city} />
 
           {/* Services Cross-Links */}
           <section className="py-16 md:py-20 bg-brand-softGray border-t border-brand-border">

@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Restoration Reviews",
   reviewsHeading: "RESTORING HOMES. REBUILDING CONFIDENCE.",
   reviews,
+  projectMatch: ["restoration", "water damage", "storm damage"],
+  projectLabel: "Recent Restoration Project",
   faqEyebrow: "Restoration FAQs",
   faqHeading: "RESTORATION PROJECT QUESTIONS.",
   faqs: [
@@ -100,14 +102,12 @@ export default function RestorationPage() {
             Severe storms and water intrusion rarely damage just one thing. A
             compromised roof leads to water-damaged ceilings, walls, insulation,
             and flooring. Hail doesn&rsquo;t stop at shingles\u2014it damages
-            siding, gutters, window screens, and outdoor structures.
+            siding, gutters, window screens, and outdoor structures. We restore properties across Crowley, TX.
           </p>
           <p>
-            41 Roofing &amp; Restoration handles the full scope of property
-            restoration so you don&rsquo;t have to coordinate multiple
+            41 Roofing &amp; Restoration handles the full scope of property restoration in Crowley, TX so you don&rsquo;t have to coordinate multiple
             contractors. From the roof down to the interior finishes, we manage
-            every phase of the project with clear communication and quality
-            workmanship.
+            every phase of the project with clear communication and quality workmanship. Our Crowley, TX team also serves Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function RestorationPage() {
         <p className="text-brand-charcoal/80 text-base leading-relaxed mb-6">
           North Texas homeowners face a specific set of conditions that make
           restoration work a recurring reality — not a once-in-a-lifetime event.
-          These are the situations we see most often in Crowley and across
+          These are the situations we see most often in Crowley, TX and across
           Tarrant County.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

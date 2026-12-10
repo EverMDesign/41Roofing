@@ -66,6 +66,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Gutter Reviews",
   reviewsHeading: "PROTECTING HOMES FROM THE GROUND UP.",
   reviews,
+  projectMatch: ["gutter"],
+  projectLabel: "Recent Gutter Project",
   faqEyebrow: "Gutter FAQs",
   faqHeading: "GUTTER INSTALLATION QUESTIONS.",
   faqs: [
@@ -100,14 +102,13 @@ export default function GuttersPage() {
             A properly functioning gutter system channels thousands of gallons
             of rainwater away from your foundation, siding, and landscaping
             every year. When gutters fail, the consequences are costly:
-            foundation erosion, basement flooding, fascia rot, and landscape
-            washout.
+            foundation erosion, basement flooding, fascia rot, and landscape washout. Crowley, TX homes are no exception.
           </p>
           <p>
-            41 Roofing &amp; Restoration installs seamless aluminum gutters
+            41 Roofing &amp; Restoration installs seamless aluminum gutters for Crowley, TX homes,
             custom-fabricated on-site to fit your home precisely. No joints mean
             fewer leaks, and our professional installation ensures proper pitch
-            and secure attachment for years of reliable performance.
+            and secure attachment for years of reliable performance. We also serve Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -156,7 +157,7 @@ export default function GuttersPage() {
           DFW&apos;s climate and soil conditions put unique demands on gutter
           systems that homeowners from other parts of the country often don&apos;t
           anticipate. A gutter setup that works fine in a milder region can fail
-          here—and the consequences go well beyond a wet flowerbed.
+          here—and the consequences go well beyond a wet flowerbed. Gutters in Crowley, TX work hard through every storm season.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[

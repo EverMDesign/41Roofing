@@ -218,3 +218,16 @@ Common North Texas trees that contribute to gutter debris:
 - The seamless aluminum / on-site fabrication point is a real differentiator worth mentioning — it distinguishes professional installation from big-box sections joined with connector pieces every 10 feet.
 - Insurance claim language: use "document," "assess," and "assist with claims" rather than making guarantees about claim outcomes.
 - The DFW clay soil / foundation connection is genuinely important and resonates with local homeowners who are aware of foundation issues in the area — it elevates gutters from a cosmetic/maintenance item to a structural protection item.
+
+
+---
+
+## Local keyword placement in page body copy (added 2026-12-10)
+
+Body copy on `/services/{slug}` now names the home base and nearby market naturally:
+
+- **"Crowley, TX"** appears about four times in the body (intro, "where we work" sentence, and the regional-conditions section). Each page words it differently so the copy is not repeated across service pages.
+- **"Burleson and surrounding areas"** appears once per page, in a sentence saying the Crowley, TX crew also serves them.
+- The hero H1 span reads "In Crowley, Burleson, Cleburne & Surrounding Areas".
+- When rewriting this page's copy, keep both mentions and keep the wording unique to this page. Do not copy the same sentences to other services.
+- Source: `src/app/services/gutters/page.tsx`

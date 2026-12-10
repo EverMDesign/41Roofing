@@ -278,3 +278,16 @@ Tornado events are a distinct category. When a tornado strikes a DFW neighborhoo
 - **Interior damage follows exterior damage.** A compromised roof leads to ceiling damage, which leads to mold. Homeowners who think they only need a new roof often have interior work as well. A contractor who handles both under one contract simplifies the project significantly.
 - **Speed matters in Texas.** Given DFW's heat and humidity, unaddressed water damage becomes a mold problem in days. Burst pipe events from winter freezes create urgency. Positioning as a fast-response, full-scope restoration contractor is differentiating in this market.
 - **41 Roofing & Restoration's position** — as a roofing company that also handles interior and exterior restoration — allows homeowners to complete an entire post-storm claim with one contractor, one point of contact, and one cohesive scope of work. This is materially different from a homeowner managing a roofer, a drywall contractor, a painter, and a flooring contractor separately.
+
+
+---
+
+## Local keyword placement in page body copy (added 2026-12-10)
+
+Body copy on `/services/{slug}` now names the home base and nearby market naturally:
+
+- **"Crowley, TX"** appears about four times in the body (intro, "where we work" sentence, and the regional-conditions section). Each page words it differently so the copy is not repeated across service pages.
+- **"Burleson and surrounding areas"** appears once per page, in a sentence saying the Crowley, TX crew also serves them.
+- The hero H1 span reads "In Crowley, Burleson, Cleburne & Surrounding Areas".
+- When rewriting this page's copy, keep both mentions and keep the wording unique to this page. Do not copy the same sentences to other services.
+- Source: `src/app/services/interior-exterior-restoration/page.tsx`

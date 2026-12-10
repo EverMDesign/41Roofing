@@ -87,6 +87,8 @@ const pageData: ServicePageData = {
   reviewsEyebrow: "Repair Reviews",
   reviewsHeading: "HONEST REPAIRS. REAL RESULTS.",
   reviews,
+  projectMatch: ["roof repair"],
+  projectLabel: "Recent Roof Repair Project",
   faqEyebrow: "Repair FAQs",
   faqHeading: "COMMON REPAIR QUESTIONS.",
   faqs: [
@@ -141,12 +143,12 @@ export default function RoofRepairPage() {
             A damaged roof doesn&rsquo;t always mean a full replacement. At 41
             Roofing &amp; Restoration, we specialize in identifying the root
             cause of roof problems and performing targeted, lasting repairs that
-            protect your home without unnecessary cost.
+            protect your home without unnecessary cost. We handle roof repairs for homeowners across Crowley, TX.
           </p>
           <p>
             Whether it&rsquo;s a single leak, storm damage to a specific area,
             or aging flashing that needs attention, we diagnose the issue
-            honestly and fix it right the first time.
+            honestly and fix it right the first time. Our crews are based in Crowley, TX, and we also serve Burleson and surrounding areas.
           </p>
         </div>
       </div>
@@ -216,9 +218,9 @@ export default function RoofRepairPage() {
           WHY ROOF REPAIR IS CRITICAL IN NORTH TEXAS
         </h3>
         <p className="text-brand-charcoal/80 text-base leading-relaxed mb-6">
-          North Texas subjects roofs to some of the harshest conditions in the
+          North Texas, including Crowley, TX, subjects roofs to some of the harshest conditions in the
           country. Understanding what your roof is up against helps you recognize
-          damage early&mdash;before a small problem becomes a major one.
+          damage early&mdash;before a small problem becomes a major one. That is true for every Crowley, TX roof.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {[

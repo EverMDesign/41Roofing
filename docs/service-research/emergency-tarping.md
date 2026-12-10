@@ -235,3 +235,16 @@ Collection of storm event data (date, hail size reported by NOAA/National Weathe
 ---
 
 *Research compiled September 2026. Storm frequency data sourced from NOAA Storm Prediction Center reports and local weather service records. Insurance information reflects standard Texas homeowners policy provisions; individual policies vary.*
+
+
+---
+
+## Local keyword placement in page body copy (added 2026-12-10)
+
+Body copy on `/services/{slug}` now names the home base and nearby market naturally:
+
+- **"Crowley, TX"** appears about four times in the body (intro, "where we work" sentence, and the regional-conditions section). Each page words it differently so the copy is not repeated across service pages.
+- **"Burleson and surrounding areas"** appears once per page, in a sentence saying the Crowley, TX crew also serves them.
+- The hero H1 span reads "In Crowley, Burleson, Cleburne & Surrounding Areas".
+- When rewriting this page's copy, keep both mentions and keep the wording unique to this page. Do not copy the same sentences to other services.
+- Source: `src/app/services/emergency-tarping/page.tsx`
