@@ -1,6 +1,6 @@
 /**
- * WorkPress Schema Adapter
- * Thin wrapper that maps WorkPress types to the generic schema-builder.
+ * WorkVo Schema Adapter
+ * Thin wrapper that maps WorkVo types to the generic schema-builder.
  * All schema logic lives in schema.ts (from schema-builder skill).
  *
  * Note on CompanyCam image URLs: these may be signed/tokenized CDN links that
@@ -8,13 +8,13 @@
  * rich-result opportunities months down the line.
  */
 
-import { Project } from './workpress-types';
+import { Project } from './workvo-types';
 import { buildProjectSchema } from './schema';
 import type { ProjectConfig } from './schema';
 import type { JsonLdDocument } from './schema-common';
 import { BUSINESS_CONFIG } from './schema-business';
 
-// Minimal US state abbreviation -> full name lookup. WorkPress only returns
+// Minimal US state abbreviation -> full name lookup. WorkVo only returns
 // a 2-letter `address.state`, but schema-builder's ProjectConfig needs both
 // the full name (for the City/State place node) and the code (addressRegion).
 const STATE_NAMES: Record<string, string> = {
@@ -35,7 +35,7 @@ function stateNameFromCode(code: string): string {
   return STATE_NAMES[code.toUpperCase()] ?? code;
 }
 
-/** Map a WorkPress Project to the generic ProjectConfig. */
+/** Map a WorkVo Project to the generic ProjectConfig. */
 function toProjectConfig(project: Project): ProjectConfig {
   const stateCode = project.address.state;
   return {
@@ -70,7 +70,7 @@ function toProjectConfig(project: Project): ProjectConfig {
 }
 
 /**
- * Generate the JSON-LD graph for a WorkPress project detail page
+ * Generate the JSON-LD graph for a WorkVo project detail page
  * (Service + BreadcrumbList + WebPage nodes in one `@graph`).
  * Returns an array so callers can `.map()` over it into `<script>` tags —
  * today that array always has exactly one document.
@@ -86,7 +86,7 @@ export async function generateProjectSchema(
   // business facts — it's also what the root layout uses to emit the
   // RoofingContractor + WebSite nodes sitewide (buildSitewideSchema()).
   // includeSitewide: false stops this page from building its own, second
-  // #business/#website node from WorkPress's org settings — two
+  // #business/#website node from WorkVo's org settings — two
   // independently-built nodes under the same @id is how the type (
   // RoofingContractor vs LocalBusiness) and phone format drifted apart.
   const projectConfig = toProjectConfig(project);
@@ -97,7 +97,7 @@ export async function generateProjectSchema(
   });
 
   if (issues.length > 0) {
-    console.warn('[WorkPress Schema] buildProjectSchema issues:', issues);
+    console.warn('[WorkVo Schema] buildProjectSchema issues:', issues);
   }
 
   return [jsonLd];

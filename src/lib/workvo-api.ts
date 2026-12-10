@@ -1,4 +1,4 @@
-import { Project, Photo, CompanySettings } from './workpress-types';
+import { Project, Photo, CompanySettings } from './workvo-types';
 
 const BASE = process.env.NEXT_PUBLIC_DASHBOARD_URL;
 const ORG  = process.env.NEXT_PUBLIC_CLIENT_ID;
@@ -21,7 +21,7 @@ function normalizeProject(project: Project): Project {
 /** Company details for schema.org markup — cached 5 minutes */
 export async function getCompanySettings(): Promise<CompanySettings | null> {
   if (!BASE || !ORG) {
-    console.error('[WorkPress] Missing NEXT_PUBLIC_DASHBOARD_URL or NEXT_PUBLIC_CLIENT_ID');
+    console.error('[WorkVo] Missing NEXT_PUBLIC_DASHBOARD_URL or NEXT_PUBLIC_CLIENT_ID');
     return null;
   }
   try {
@@ -29,7 +29,7 @@ export async function getCompanySettings(): Promise<CompanySettings | null> {
     if (!res.ok) return null;
     return res.json();
   } catch (err) {
-    console.error('[WorkPress] getCompanySettings error:', err);
+    console.error('[WorkVo] getCompanySettings error:', err);
     return null;
   }
 }
@@ -43,7 +43,7 @@ export async function getProjects(): Promise<Project[]> {
     const projects: Project[] = await res.json();
     return projects.map(normalizeProject);
   } catch (err) {
-    console.error('[WorkPress] getProjects error:', err);
+    console.error('[WorkVo] getProjects error:', err);
     return [];
   }
 }
@@ -57,7 +57,7 @@ export async function getProject(slug: string): Promise<Project | null> {
     const project: Project = await res.json();
     return normalizeProject(project);
   } catch (err) {
-    console.error('[WorkPress] getProject error:', err);
+    console.error('[WorkVo] getProject error:', err);
     return null;
   }
 }
@@ -70,7 +70,7 @@ export async function getProjectPhotos(slug: string): Promise<Photo[]> {
     if (!res.ok) return [];
     return res.json();
   } catch (err) {
-    console.error('[WorkPress] getProjectPhotos error:', err);
+    console.error('[WorkVo] getProjectPhotos error:', err);
     return [];
   }
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Project } from '@/lib/workpress-types';
+import { Project } from '@/lib/workvo-types';
 
 // ── Brand colors — customize per project ─────────────────────────────────────
 // These are the only values you need to change to match the project's palette.
@@ -74,7 +74,7 @@ export default function ServiceAreaMap({ projects, companyLocation = null, mapSt
 
     const center = getCenter();
     if (!center) {
-      setError('No project coordinates found. Add coordinates to projects in the WorkPress dashboard, or set a manual center on this component.');
+      setError('No project coordinates found. Add coordinates to projects in the WorkVo dashboard, or set a manual center on this component.');
       return;
     }
 

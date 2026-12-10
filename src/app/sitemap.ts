@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/workpress-api";
+import { getProjects } from "@/lib/workvo-api";
 import { serviceAreas } from "@/lib/service-areas-data";
 
 const BASE_URL = "https://www.41roofing.com";

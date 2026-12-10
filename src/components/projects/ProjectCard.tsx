@@ -1,12 +1,12 @@
 import Link from "next/link";
 import ArrowIcon from "@/components/icons/ArrowIcon";
-import type { Project } from "@/lib/workpress-types";
+import type { Project } from "@/lib/workvo-types";
 
 /**
- * Card for a real WorkPress project. Distinct from the legacy
+ * Card for a real WorkVo project. Distinct from the legacy
  * `src/components/ProjectCard.tsx` (bespoke placeholder shape used by the
  * still-commented-out service-area-page Projects section) — this one renders
- * live WorkPress data and links to the real `/[city]/[slug]` detail page.
+ * live WorkVo data and links to the real `/[city]/[slug]` detail page.
  *
  * `featured`: stretches the card (and its image) to fill the height of its
  * container instead of using a fixed aspect ratio — for the homepage's

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Lightbox from './Lightbox';
-import type { Photo } from '@/lib/workpress-types';
+import type { Photo } from '@/lib/workvo-types';
 
 /**
  * Scrollable thumbnail strip that opens Lightbox on click.

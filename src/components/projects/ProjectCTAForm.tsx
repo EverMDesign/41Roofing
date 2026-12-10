@@ -1,5 +1,5 @@
 import QuoteForm from "@/components/QuoteForm";
-import type { Project } from "@/lib/workpress-types";
+import type { Project } from "@/lib/workvo-types";
 
 /**
  * Sidebar lead-capture CTA for the project detail page. Reuses the

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ArrowIcon from "@/components/icons/ArrowIcon";
-import type { Project } from "@/lib/workpress-types";
+import type { Project } from "@/lib/workvo-types";
 
 /**
  * Horizontal variant of ProjectCard — thumbnail on the left, title/excerpt/

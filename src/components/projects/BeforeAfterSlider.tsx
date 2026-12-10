@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { Photo } from '@/lib/workpress-types';
+import type { Photo } from '@/lib/workvo-types';
 
 /**
  * Drag-to-compare before/after slider.
@@ -12,7 +12,7 @@ import type { Photo } from '@/lib/workpress-types';
  * no custom ARIA widget to maintain.
  *
  * Caller contract: only render this component when BOTH a before and an
- * after photo exist (see `getBeforeAfterPhotos()` in workpress-api.ts).
+ * after photo exist (see `getBeforeAfterPhotos()` in workvo-api.ts).
  * There is no "missing photo" fallback here on purpose — that decision
  * belongs one level up, where the gallery-vs-slider choice is made.
  *

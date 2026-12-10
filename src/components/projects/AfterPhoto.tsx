@@ -1,4 +1,4 @@
-import type { Photo } from '@/lib/workpress-types';
+import type { Photo } from '@/lib/workvo-types';
 
 /**
  * Single "After" photo shown at the top of a project page when the project
@@ -6,7 +6,7 @@ import type { Photo } from '@/lib/workpress-types';
  * Also shows the combined "Before and After" image, which overrides both.
  *
  * Shown at the photo's own shape (height capped for tall photos). No "After" tag is
- * shown, since there is nothing to compare it against. See `getBeforeAfterPhotos()` in workpress-api.ts.
+ * shown, since there is nothing to compare it against. See `getBeforeAfterPhotos()` in workvo-api.ts.
  */
 export default function AfterPhoto({ after }: { after: Photo }) {
   return (

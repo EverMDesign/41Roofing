@@ -1,5 +1,5 @@
 import ProjectCard from "./ProjectCard";
-import type { Project } from "@/lib/workpress-types";
+import type { Project } from "@/lib/workvo-types";
 
 export default function RelatedProjects({ projects }: { projects: Project[] }) {
   return (

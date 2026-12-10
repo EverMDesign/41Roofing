@@ -7,7 +7,7 @@ import ModalProvider from "@/components/ModalProvider";
 import InspectionModal from "@/components/InspectionModal";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
-import { getProjects, getCompanySettings } from "@/lib/workpress-api";
+import { getProjects, getCompanySettings } from "@/lib/workvo-api";
 import { BUSINESS } from "@/lib/schema-business";
 
 export const revalidate = 18000; // 5h: WorkVo pings refresh sooner
@@ -57,7 +57,7 @@ export default async function ProjectsPage({
           lon: Number(settings.company_longitude),
           name: settings.company_name || "41 Roofing & Restoration",
           address: settings.company_address || undefined,
-          // Uploaded in the WorkPress dashboard; falls back to the site's own logo
+          // Uploaded in the WorkVo dashboard; falls back to the site's own logo
           logoSrc: settings.company_logo_url || "/41-roofing-logo.webp",
         }
       : null;

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { Photo } from '@/lib/workpress-types';
+import type { Photo } from '@/lib/workvo-types';
 import ChevronIcon from '@/components/icons/ChevronIcon';
 
 /**

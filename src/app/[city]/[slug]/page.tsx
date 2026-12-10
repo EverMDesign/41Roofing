@@ -16,8 +16,8 @@ import {
   getProjectPhotos,
   getProjects,
   getBeforeAfterPhotos,
-} from "@/lib/workpress-api";
-import { generateProjectSchema } from "@/lib/workpress-schema";
+} from "@/lib/workvo-api";
+import { generateProjectSchema } from "@/lib/workvo-schema";
 import { getRelatedProjects } from "@/lib/related-projects";
 import { BUSINESS } from "@/lib/schema-business";
 

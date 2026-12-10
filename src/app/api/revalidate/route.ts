@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { city, slug, type } = body;
 
-    // WorkPress sends { city, slug } when a project changes and { type: 'settings' }
+    // WorkVo sends { city, slug } when a project changes and { type: 'settings' }
     // when company details change.
     if (type !== 'settings' && (!city || !slug)) {
       return NextResponse.json({ error: 'Missing city or slug' }, { status: 400 });
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    console.error('[WorkPress] Revalidation error:', err);
+    console.error('[WorkVo] Revalidation error:', err);
     return NextResponse.json({ error: 'Revalidation failed' }, { status: 500 });
   }
 }

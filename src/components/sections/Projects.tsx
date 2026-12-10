@@ -2,7 +2,7 @@ import Link from "next/link";
 import ArrowIcon from "@/components/icons/ArrowIcon";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectListCard from "@/components/projects/ProjectListCard";
-import { getProjects } from "@/lib/workpress-api";
+import { getProjects } from "@/lib/workvo-api";
 
 const MAX_PROJECTS = 4;
 

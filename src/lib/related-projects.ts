@@ -1,4 +1,4 @@
-import type { Project } from './workpress-types';
+import type { Project } from './workvo-types';
 
 /**
  * Picks related projects for a project detail page.
