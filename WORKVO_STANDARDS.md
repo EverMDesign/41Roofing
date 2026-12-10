@@ -1,6 +1,6 @@
-# WorkPress Standards
+# WorkVo Standards
 
-Rules that govern every WorkPress-connected website. Follow these when building pages, adding features, or modifying data logic.
+Rules that govern every WorkVo-connected website. Follow these when building pages, adding features, or modifying data logic.
 
 ---
 
@@ -11,14 +11,14 @@ Rules that govern every WorkPress-connected website. Follow these when building 
 | Page type | Cache duration | Revalidates on |
 |---|---|---|
 | List pages (homepage, `/projects`, `/service-map`) | 5 min | Background ISR |
-| Detail pages (`/[city]/[slug]`) | 1 hour | Webhook from WorkPress |
+| Detail pages (`/[city]/[slug]`) | 1 hour | Webhook from WorkVo |
 
 ```ts
 export const revalidate = 300; // list pages
 export const revalidate = 3600; // detail pages
 ```
 
-Non-project pages (about, contact, static marketing pages) may be fully static — no ISR required. Rules in this section apply to pages that display WorkPress data.
+Non-project pages (about, contact, static marketing pages) may be fully static — no ISR required. Rules in this section apply to pages that display WorkVo data.
 
 **Never fetch project data client-side.** All project data must be in the static HTML for Google to index.
 
@@ -33,7 +33,7 @@ Non-project pages (about, contact, static marketing pages) may be fully static �
 ```
 
 - City slug: `address.city.toLowerCase().replace(/\s+/g, '-')`
-- Project slug: comes from WorkPress as-is, never transform it
+- Project slug: comes from WorkVo as-is, never transform it
 - Example: `/fort-worth/roof-replacement-oak-lawn`
 
 **URL-based filtering only.** Never use `useState` for city/service filters — use URL search params so filtered views are indexable.
@@ -77,7 +77,7 @@ Check for `NaN` before passing to maps.
 Always use the library functions — never fetch directly in components:
 
 ```ts
-import { getProjects, getProject, getProjectPhotos, getCompanySettings } from '@/lib/workpress-api';
+import { getProjects, getProject, getProjectPhotos, getCompanySettings } from '@/lib/workvo-api';
 ```
 
 All functions return `null` or `[]` on failure — never throw. Handle accordingly.
@@ -93,7 +93,7 @@ All functions return `null` or `[]` on failure — never throw. Handle according
 
 ## 4. Company Information
 
-**All company details come from WorkPress — never hardcode them.**
+**All company details come from WorkVo — never hardcode them.**
 
 Fetch via `getCompanySettings()`. This returns:
 
@@ -102,7 +102,7 @@ Fetch via `getCompanySettings()`. This returns:
 - `company_address` — full string, comma-separated
 - `website_url` — no trailing slash
 
-These populate schema.org markup on every project page. If the API fails, schema falls back to the placeholders in `src/lib/workpress-schema.ts` — update those placeholders per client.
+These populate schema.org markup on every project page. If the API fails, schema falls back to the placeholders in `src/lib/workvo-schema.ts` — update those placeholders per client.
 
 ---
 
@@ -123,7 +123,7 @@ These populate schema.org markup on every project page. If the API fails, schema
 ## 6. Privacy
 
 - **Never display exact street addresses publicly.** Address city/state is fine; full street address is not.
-- **Coordinates must be approximate.** WorkPress offsets them before storing — trust the API, do not try to recover exact locations.
+- **Coordinates must be approximate.** WorkVo offsets them before storing — trust the API, do not try to recover exact locations.
 - **Map zoom:** `maxZoom` must not exceed 15. Keep it between 10–13 to prevent street-level resolution.
 - **SEO titles** serve as the privacy boundary — they identify the service and city, not the homeowner.
 
@@ -160,7 +160,7 @@ Commas are required as delimiters. Wrong format breaks address parsing silently.
 
 ## 8. Webhooks
 
-WorkPress sends `POST /api/revalidate` when a project is published.
+WorkVo sends `POST /api/revalidate` when a project is published.
 
 **Request format:**
 ```http
@@ -171,9 +171,9 @@ Content-Type: application/json
 { "city": "dallas", "slug": "roof-replacement-oak-lawn" }
 ```
 
-- City is lowercased before sending from WorkPress
+- City is lowercased before sending from WorkVo
 - The webhook endpoint validates the token and calls `revalidatePath()` on the affected page
-- **Webhook failure must never block project publishing.** Catch errors silently on the WorkPress side.
+- **Webhook failure must never block project publishing.** Catch errors silently on the WorkVo side.
 
 ---
 
@@ -182,7 +182,7 @@ Content-Type: application/json
 | Variable | Visibility | Rule |
 |---|---|---|
 | `NEXT_PUBLIC_DASHBOARD_URL` | Public | Must use `www` if domain redirects |
-| `NEXT_PUBLIC_CLIENT_ID` | Public | Org ID from WorkPress |
+| `NEXT_PUBLIC_CLIENT_ID` | Public | Org ID from WorkVo |
 | `REVALIDATE_SECRET` | Private | Never expose to browser |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Public | Optional — only if using service map |
 
@@ -216,7 +216,7 @@ When building a new visual layout:
 - Keep all API functions, URL patterns, and data field names identical
 - Change only CSS and component arrangement
 - Reuse `ServiceAreaMap` and `ProjectGallery` components — they are layout-agnostic
-- Do not add new data-fetching patterns; extend `src/lib/workpress-api.ts` if a new endpoint is needed
+- Do not add new data-fetching patterns; extend `src/lib/workvo-api.ts` if a new endpoint is needed
 
 ---
 
@@ -236,10 +236,10 @@ Popup links follow the standard URL pattern: `/{city-slug}/{slug}`. Requires `NE
 
 | File | Purpose |
 |---|---|
-| `src/lib/workpress-api.ts` | All API calls |
-| `src/lib/workpress-types.ts` | TypeScript interfaces |
-| `src/lib/workpress-schema.ts` | Schema.org generator |
+| `src/lib/workvo-api.ts` | All API calls |
+| `src/lib/workvo-types.ts` | TypeScript interfaces |
+| `src/lib/workvo-schema.ts` | Schema.org generator |
 | `src/lib/metadata.ts` | SEO metadata helpers |
 | `src/components/ServiceAreaMap.tsx` | Mapbox map with pins and project popups |
 | `src/app/api/revalidate/route.ts` | Webhook endpoint |
-| `WORKPRESS_INTEGRATION.md` | Setup and connection guide |
+| `WORKVO_INTEGRATION.md` | Setup and connection guide |

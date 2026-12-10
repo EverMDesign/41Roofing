@@ -1,13 +1,13 @@
-# WorkPress Integration Guide
+# WorkVo Integration Guide
 
-This site is connected to **WorkPress** — a multi-tenant SaaS dashboard where service companies manage project portfolios. WorkPress publishes projects to this site via a public API and keeps pages fresh via webhook revalidation.
+This site is connected to **WorkVo** — a multi-tenant SaaS dashboard where service companies manage project portfolios. WorkVo publishes projects to this site via a public API and keeps pages fresh via webhook revalidation.
 
 ---
 
 ## How It Works
 
 ```
-WorkPress Dashboard
+WorkVo Dashboard
 ├─ Service company creates/edits project
 ├─ Project published → saved to database
 └─ Webhook fires → POST /api/revalidate on this site
@@ -18,7 +18,7 @@ This Site
 └─ Next visitor sees regenerated static HTML
 ```
 
-All project data — names, descriptions, photos, services, locations — comes from WorkPress. Company details (name, phone, address, website URL) are also fetched from WorkPress and used to populate schema.org markup on every project page.
+All project data — names, descriptions, photos, services, locations — comes from WorkVo. Company details (name, phone, address, website URL) are also fetched from WorkVo and used to populate schema.org markup on every project page.
 
 ---
 
@@ -26,19 +26,19 @@ All project data — names, descriptions, photos, services, locations — comes 
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_DASHBOARD_URL` | ✅ | WorkPress base URL (e.g. `https://www.workpressapp.com`) |
-| `NEXT_PUBLIC_CLIENT_ID` | ✅ | Organization ID from WorkPress (e.g. `org_abc123`) |
-| `REVALIDATE_SECRET` | ✅ | Secret token shared with WorkPress for webhook auth |
+| `NEXT_PUBLIC_DASHBOARD_URL` | ✅ | WorkVo base URL (e.g. `https://my.workvo.app`) |
+| `NEXT_PUBLIC_CLIENT_ID` | ✅ | Organization ID from WorkVo (e.g. `org_abc123`) |
+| `REVALIDATE_SECRET` | ✅ | Secret token shared with WorkVo for webhook auth |
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Optional | Mapbox token for interactive service area maps |
 
 Set these in `.env.local` for local dev and in your Vercel dashboard for production.
 
 ---
 
-## API Functions (`src/lib/workpress-api.ts`)
+## API Functions (`src/lib/workvo-api.ts`)
 
 ```ts
-import { getProjects, getProject, getProjectPhotos, getCompanySettings } from '@/lib/workpress-api';
+import { getProjects, getProject, getProjectPhotos, getCompanySettings } from '@/lib/workvo-api';
 
 // All published projects (cached 5 min)
 const projects = await getProjects();
@@ -57,7 +57,7 @@ All functions return `null` or `[]` on failure — no throwing.
 
 ---
 
-## WorkPress Public API Endpoints
+## WorkVo Public API Endpoints
 
 | Method | Endpoint | Returns |
 |---|---|---|
@@ -72,7 +72,7 @@ No authentication required — public read-only endpoints.
 
 ## Webhook Revalidation (`src/app/api/revalidate/route.ts`)
 
-WorkPress POSTs to `POST /api/revalidate` on this site when a project is published.
+WorkVo POSTs to `POST /api/revalidate` on this site when a project is published.
 
 **Request format:**
 ```http
@@ -98,7 +98,7 @@ curl -X POST http://localhost:3000/api/revalidate \
 
 ---
 
-## TypeScript Types (`src/lib/workpress-types.ts`)
+## TypeScript Types (`src/lib/workvo-types.ts`)
 
 ```ts
 Project {
@@ -133,7 +133,7 @@ Photos returned from the API include a `type` field: `'before'`, `'after'`, `'ga
 **Rule: The slider only renders when BOTH `before` AND `after` photos exist.** If either is missing, no slider — just the regular gallery.
 
 ```ts
-import { getProjectPhotos, getBeforeAfterPhotos } from '@/lib/workpress-api';
+import { getProjectPhotos, getBeforeAfterPhotos } from '@/lib/workvo-api';
 
 const photos = await getProjectPhotos(slug);
 const { hasBeforeAfter, beforePhotos, afterPhotos, galleryPhotos } = getBeforeAfterPhotos(photos);
@@ -151,11 +151,11 @@ const { hasBeforeAfter, beforePhotos, afterPhotos, galleryPhotos } = getBeforeAf
 
 ---
 
-## Dashboard Setup (WorkPress Side)
+## Dashboard Setup (WorkVo Side)
 
-These steps must be done **in the WorkPress dashboard** — the setup script does not handle this:
+These steps must be done **in the WorkVo dashboard** — the setup script does not handle this:
 
-1. Log into WorkPress → **Organization Settings**
+1. Log into WorkVo → **Organization Settings**
 2. Fill in company details:
    - **Company Name** — your business name
    - **Company Phone** — e.g. `214-555-0100`
@@ -173,7 +173,7 @@ These steps must be done **in the WorkPress dashboard** — the setup script doe
 |---|---|---|
 | Homepage `/` | 5 minutes | Background ISR |
 | Projects `/projects` | 5 minutes | Background ISR |
-| Project detail `/[city]/[slug]` | 1 hour | Webhook from WorkPress |
+| Project detail `/[city]/[slug]` | 1 hour | Webhook from WorkVo |
 | Company settings (schema) | 1 hour | ISR |
 
 ---
@@ -187,12 +187,12 @@ These steps must be done **in the WorkPress dashboard** — the setup script doe
 
 ---
 
-## Schema.org — Geo-Targeting (`src/lib/workpress-schema.ts`)
+## Schema.org — Geo-Targeting (`src/lib/workvo-schema.ts`)
 
 Every project detail page must include JSON-LD schema markup. Call `generateProjectSchema()` and inject all three returned blocks into the page `<head>`.
 
 ```tsx
-import { generateProjectSchema } from '@/lib/workpress-schema';
+import { generateProjectSchema } from '@/lib/workvo-schema';
 
 // In your async server component:
 const schemas = await generateProjectSchema(project, city);
@@ -218,7 +218,7 @@ const schemas = await generateProjectSchema(project, city);
 - Per-project `@id` — each page is its own service entity
 - `dateCreated`/`dateModified` — content freshness signals
 
-**To strengthen further (requires additional WorkPress fields — not yet available):**
+**To strengthen further (requires additional WorkVo fields — not yet available):**
 - `aggregateRating` — reviews (biggest local SEO lever)
 - `sameAs` — Google Business Profile, BBB, social profiles
 - `logo` — company logo URL
@@ -238,15 +238,15 @@ const schemas = await generateProjectSchema(project, city);
 ```
 src/
 ├── lib/
-│   ├── workpress-api.ts       # API client functions
-│   ├── workpress-types.ts     # TypeScript interfaces
-│   └── workpress-schema.ts    # Schema.org generator (geo-targeting)
+│   ├── workvo-api.ts       # API client functions
+│   ├── workvo-types.ts     # TypeScript interfaces
+│   └── workvo-schema.ts    # Schema.org generator (geo-targeting)
 └── app/
     └── api/
         └── revalidate/
             └── route.ts       # Webhook endpoint
 
-.env.local                     # WorkPress env vars (update with real values)
-WORKPRESS_INTEGRATION.md       # This file
-WORKPRESS_UNMAPPED.md          # Fields the dev still needs to wire (generated by skill)
+.env.local                     # WorkVo env vars (update with real values)
+WORKVO_INTEGRATION.md       # This file
+WORKVO_UNMAPPED.md          # Fields the dev still needs to wire (generated by skill)
 ```
